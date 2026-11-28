@@ -1,0 +1,291 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♛ THE STUDY HUB</title>
+<style>
+:root {
+  --bg:#080f25; --panel:#111c38; --blue:#3978ff;
+  --purple:#8755f5; --text:#f4f6ff; --muted:#9ba9c8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+aside{width:245px;background:#0d1730;padding:25px 17px;
+border-right:1px solid #243153}
+.logo{font-size:21px;font-weight:800;margin-bottom:35px}
+.logo span{color:#6c91ff}
+nav a{display:block;padding:13px;margin:6px 0;
+color:var(--muted);text-decoration:none;border-radius:10px}
+nav a:hover,nav a.active{background:#243b70;color:white}
+main{flex:1;padding:28px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;
+gap:12px;flex-wrap:wrap}
+h1{font-size:27px;margin:0}
+p{color:var(--muted)}
+button{background:linear-gradient(110deg,var(--blue),var(--purple));
+border:0;color:white;padding:11px 17px;border-radius:9px;
+font-weight:bold;cursor:pointer}
+input,select{background:#0c1731;color:white;border:1px solid #34446c;
+padding:12px;border-radius:9px;width:100%;margin:6px 0}
+.hero{margin-top:28px;padding:28px;border-radius:18px;
+background:linear-gradient(115deg,#183d85,#49318a)}
+.hero h2{font-size:26px;margin:0 0 10px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);
+gap:14px;margin:22px 0}
+.card{background:var(--panel);padding:20px;border:1px solid #26365b;
+border-radius:14px}
+.card strong{font-size:23px;display:block;margin-top:8px}
+.section{margin-top:28px}
+.section-head{display:flex;justify-content:space-between;align-items:center;
+gap:10px;flex-wrap:wrap}
+.material{background:var(--panel);padding:17px;border-radius:12px;
+margin:10px 0;border:1px solid #26365b}
+.material small{color:var(--muted)}
+.material a{color:#83aaff}
+#ownerPanel{display:none;background:var(--panel);padding:20px;
+border-radius:14px;margin-top:20px}
+#loginPanel{display:none;background:var(--panel);padding:20px;
+border-radius:14px;margin-top:15px;max-width:450px}
+#message{color:#a9c2ff;margin-top:10px}
+footer{color:var(--muted);text-align:center;padding:30px}
+@media(max-width:800px){
+ aside{width:75px;padding:15px 8px}
+ .logo{font-size:12px;overflow-wrap:anywhere}
+ nav a{font-size:0;text-align:center;padding:14px 3px}
+ nav a::first-letter{font-size:18px}
+ main{padding:17px}
+ .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:450px){
+ .cards{grid-template-columns:1fr 1fr}
+ h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="logo">♛ THE <span>STUDY HUB</span></div>
+  <nav>
+    <a class="active" href="#home">⌂ Home</a>
+    <a href="#library">▣ Digital Library</a>
+    <a href="#courses">▤ Courses</a>
+    <a href="#quiz">✎ Quiz & Mock Tests</a>
+    <a href="#progress">◷ My Progress</a>
+    <a href="#bookmarks">☆ Bookmarks</a>
+    <a href="#achievements">♜ Achievements</a>
+    <a href="#settings">⚙ Settings</a>
+  </nav>
+</aside>
+<main>
+  <div class="top">
+    <div>
+      <h1>Welcome to THE STUDY HUB</h1>
+      <p>Your learning space. Your future. Your legacy.</p>
+    </div>
+    <button onclick="showLogin()">Owner Login</button>
+  </div>
+
+  <section class="hero" id="home">
+    <h2>Build Your Knowledge. Build Your Future.</h2>
+    <p>One place for notes, PYQs, DPPs and study resources.</p>
+    <button onclick="document.querySelector('#library').scrollIntoView()">
+      Explore Library
+    </button>
+  </section>
+
+  <div class="cards">
+    <div class="card">📘 Physics<strong>Explore</strong></div>
+    <div class="card">🧪 Chemistry<strong>Explore</strong></div>
+    <div class="card">📐 Mathematics<strong>Explore</strong></div>
+    <div class="card">📚 Others<strong>Explore</strong></div>
+  </div>
+
+  <section class="section" id="library">
+    <div class="section-head">
+      <h2>Digital Library</h2>
+    </div>
+    <input id="search" placeholder="Search materials or chapters..."
+      oninput="renderMaterials()">
+    <select id="subject" onchange="renderMaterials()">
+      <option value="">All Subjects</option>
+      <option>Physics</option>
+      <option>Chemistry</option>
+      <option>Mathematics</option>
+      <option>Others</option>
+    </select>
+    <div id="materials"><p>Loading library...</p></div>
+  </section>
+
+  <section id="ownerPanel">
+    <h2>Owner Dashboard</h2>
+    <p>Upload study material to the public library.</p>
+    <input id="title" placeholder="Material title">
+    <select id="uploadSubject">
+      <option>Physics</option><option>Chemistry</option>
+      <option>Mathematics</option><option>Others</option>
+    </select>
+    <input id="chapter" placeholder="Chapter name">
+    <input id="file" type="file" accept=".pdf,.doc,.docx,.jpg,.png">
+    <button onclick="uploadMaterial()">Upload Material</button>
+    <button onclick="logout()" style="background:#394765">Logout</button>
+    <p id="message"></p>
+  </section>
+
+  <section class="section" id="courses"><h2>Courses</h2>
+    <p>Courses section coming soon.</p></section>
+  <section class="section" id="quiz"><h2>Quiz & Mock Tests</h2>
+    <p>Practice tests coming soon.</p></section>
+  <section class="section" id="progress"><h2>My Progress</h2>
+    <p>Progress tracking coming soon.</p></section>
+  <section class="section" id="bookmarks"><h2>Bookmarks</h2>
+    <p>Bookmarks coming soon.</p></section>
+  <section class="section" id="achievements"><h2>Achievements</h2>
+    <p>Achievements coming soon.</p></section>
+  <section class="section" id="settings"><h2>Settings</h2>
+    <p>THE STUDY HUB</p></section>
+
+  <div id="loginPanel">
+    <h2>Owner Login</h2>
+    <input id="email" type="email" placeholder="Owner email">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <button onclick="hideLogin()" style="background:#394765">Close</button>
+    <p id="loginMessage"></p>
+  </div>
+  <footer>♛ THE STUDY HUB · Learn. Practice. Achieve.</footer>
+</main>
+</div>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+/* Add your Supabase project URL and Publishable Key here later */
+const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
+const SUPABASE_KEY = 'YOUR_SUPABASE_PUBLISHABLE_KEY';
+
+let db = null;
+let materials = [];
+
+if (!SUPABASE_URL.startsWith('YOUR_') &&
+    !SUPABASE_KEY.startsWith('YOUR_')) {
+  db = createClient(SUPABASE_URL, SUPABASE_KEY);
+  loadMaterials();
+} else {
+  document.getElementById('materials').innerHTML =
+    '<p>Supabase connection pending. Library will appear after setup.</p>';
+}
+
+window.showLogin = () =>
+  document.getElementById('loginPanel').style.display = 'block';
+window.hideLogin = () =>
+  document.getElementById('loginPanel').style.display = 'none';
+
+window.login = async () => {
+  if (!db) return;
+  const {error} = await db.auth.signInWithPassword({
+    email: document.getElementById('email').value,
+    password: document.getElementById('password').value
+  });
+  document.getElementById('loginMessage').textContent =
+    error ? error.message : 'Login successful';
+  if (!error) checkOwner();
+};
+
+window.logout = async () => {
+  if (db) await db.auth.signOut();
+  document.getElementById('ownerPanel').style.display = 'none';
+};
+
+async function checkOwner() {
+  if (!db) return;
+  const {data:{user}} = await db.auth.getUser();
+  const ownerId = '8a752d8a-e841-4e21-9953-05229b6ef048';
+  document.getElementById('ownerPanel').style.display =
+    user && user.id === ownerId ? 'block' : 'none';
+}
+
+async function loadMaterials() {
+  if (!db) return;
+  const {data,error} = await db.from('study_materials')
+    .select('*').order('created_at',{ascending:false});
+  if (error) {
+    document.getElementById('materials').textContent = error.message;
+    return;
+  }
+  materials = data || [];
+  renderMaterials();
+  checkOwner();
+}
+
+window.renderMaterials = () => {
+  const q = document.getElementById('search').value.toLowerCase();
+  const s = document.getElementById('subject').value;
+  const filtered = materials.filter(m =>
+    (!s || m.subject === s) &&
+    ((m.title || '').toLowerCase().includes(q) ||
+     (m.chapter || '').toLowerCase().includes(q))
+  );
+  const target = document.getElementById('materials');
+  target.innerHTML = '';
+  if (!filtered.length) {
+    target.innerHTML = '<p>No materials found yet.</p>';
+    return;
+  }
+  filtered.forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'material';
+    const heading = document.createElement('h3');
+    heading.textContent = m.title || 'Untitled';
+    const detail = document.createElement('small');
+    detail.textContent = (m.subject || '') + ' · ' + (m.chapter || '');
+    const link = document.createElement('a');
+    link.href = m.file_url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Open / Download';
+    div.append(heading,detail,document.createElement('br'),link);
+    target.append(div);
+  });
+};
+
+window.uploadMaterial = async () => {
+  const msg = document.getElementById('message');
+  if (!db) {msg.textContent = 'Connect Supabase first.';return;}
+  const {data:{user}} = await db.auth.getUser();
+  const ownerId = '8a752d8a-e841-4e21-9953-05229b6ef048';
+  if (!user || user.id !== ownerId) {
+    msg.textContent = 'Owner access required.';return;
+  }
+  const title = document.getElementById('title').value.trim();
+  const chapter = document.getElementById('chapter').value.trim();
+  const subject = document.getElementById('uploadSubject').value;
+  const file = document.getElementById('file').files[0];
+  if (!title || !file) {msg.textContent='Enter title and select a file.';return;}
+  msg.textContent='Uploading...';
+  const path = Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+  const {error:storageError} = await db.storage.from('study-files')
+    .upload(path,file,{upsert:false});
+  if (storageError) {msg.textContent=storageError.message;return;}
+  const {data:{publicUrl}} = db.storage.from('study-files').getPublicUrl(path);
+  const {error} = await db.from('study_materials').insert([{
+    title,subject,chapter,file_path:path,file_url:publicUrl
+  }]);
+  if (error) {msg.textContent=error.message;return;}
+  msg.textContent='Upload successful!';
+  document.getElementById('title').value='';
+  document.getElementById('chapter').value='';
+  document.getElementById('file').value='';
+  await loadMaterials();
+};
+
+if (db) {
+  db.auth.onAuthStateChange(() => checkOwner());
+}
+</script>
+</body>
+</html>
